@@ -1,0 +1,27 @@
+# Node
+node_modules/
+npm-debug.log*
+*.log
+
+# Env
+.env
+*.env.local
+
+# Docker
+.docker/
+
+# Build
+dist/
+build/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*

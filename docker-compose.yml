@@ -1,0 +1,48 @@
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mindmap-postgres
+    environment:
+      POSTGRES_DB: mindmap
+      POSTGRES_USER: mindmap
+      POSTGRES_PASSWORD: mindmap_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: mindmap-backend
+    environment:
+      - PORT=3100
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=mindmap
+      - DB_USER=mindmap
+      - DB_PASSWORD=mindmap_password
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - FRONTEND_URL=https://mindmap.tbhone.uk
+    depends_on:
+      - postgres
+    ports:
+      - "3100:3100"
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  frontend:
+    build: ./frontend
+    container_name: mindmap-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3005:80"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
