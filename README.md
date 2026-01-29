@@ -7,7 +7,6 @@ Application de carte mentale interactive pour organiser vos concepts IT, cybers�
 - **Cartes multiples** : Créez plusieurs cartes mentales indépendantes
 - **Concepts personnalisés** : Titre, description, catégorie, tags, couleur
 - **Relations visuelles** : Liez vos concepts par drag & drop
-- **IA auto-linking** : Suggestions intelligentes de relations (Claude API)
 - **Recherche** : Trouvez rapidement vos concepts
 - **Import/Export JSON** : Sauvegardez et partagez vos cartes
 - **Partage read-only** : Liens de partage temporaires
@@ -24,18 +23,6 @@ docker compose up -d
 http://localhost:3005
 # ou via Cloudflare Tunnel: https://mindmap.tbhone.uk
 ```
-
-## 🔧 Configuration
-
-### Clé API Anthropic (optionnel - pour l'IA)
-
-Éditez `backend/.env` :
-```bash
-ANTHROPIC_API_KEY=sk-ant-votre_clé_ici
-```
-
-Obtenez une clé sur : https://console.anthropic.com/settings/keys
-
 ## 📄 Format JSON Import/Export
 
 ### Structure de base
@@ -155,13 +142,6 @@ Obtenez une clé sur : https://console.anthropic.com/settings/keys
 - Sélectionnez source et cible
 - Ajoutez un label (optionnel)
 
-### IA Auto-linking
-
-1. Créez au moins 2 concepts
-2. Cliquez sur **"Suggérer Relations (IA)"**
-3. Examinez les suggestions
-4. Cliquez sur **"Appliquer"** pour celles qui vous conviennent
-
 ### Import/Export
 
 **Exporter :**
@@ -178,7 +158,6 @@ Obtenez une clé sur : https://console.anthropic.com/settings/keys
 - **Frontend** : React + Vite + TailwindCSS + React Flow
 - **Backend** : Node.js + Express
 - **Base de données** : PostgreSQL
-- **IA** : Claude API (Anthropic)
 - **Déploiement** : Docker + Cloudflare Tunnel
 
 ## 📝 Licence
